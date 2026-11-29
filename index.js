@@ -4,7 +4,7 @@ export function calculateDiscount(price, discountPercent) {
     throw new Error('Price cannot be negative');
   }
   // BUG: Missing closing parenthesis on expression
-  return price - (price * (discountPercent / 100);
+  return price - (price * (discountPercent / 100));
 }
 
 // Simple test assertion
