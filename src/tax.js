@@ -7,7 +7,7 @@ const TAX_RATES = {
 
 export function calculateTax(amount, region) {
   // BUG: Calling .toUpperCase() without guarding undefined/null region
-  const normalized = region.toUpperCase();
+  const normalized = region?.toUpperCase() ?? '';
   const rate = TAX_RATES[normalized] ?? 0;
   return Number((amount * rate).toFixed(2));
 }
