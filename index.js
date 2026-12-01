@@ -9,7 +9,7 @@ if (!process.env.DATABASE_URL) {
 // 2. Code regression in the same file (TypeError on undefined region)
 export function formatRegion(region) {
   // BUG: Calling .toUpperCase() without guarding undefined/null
-  return region.toUpperCase();
+  return region ? region.toUpperCase() : '';
 }
 
 try {
