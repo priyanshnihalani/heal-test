@@ -1,16 +1,47 @@
-// Sample function with a deliberate bug
-export function calculateDiscount(price, discountPercent) {
-  if (price < 0) {
-    throw new Error('Price cannot be negative');
+import assert from 'node:assert/strict';
+import { calculateDiscount } from './src/discount.js';
+import { calculateTax } from './src/tax.js';
+import { buildInvoice } from './src/invoice.js';
+
+const tests = [
+  {
+    name: 'calculateDiscount(100, 20) should equal 80',
+    fn: () => {
+      const actual = calculateDiscount(100, 20);
+      assert.equal(actual, 80, `Expected 80, but got ${actual}`);
+    },
+  },
+  {
+    name: 'calculateTax(100, undefined) should safely default to 0',
+    fn: () => {
+      const actual = calculateTax(100, undefined);
+      assert.equal(actual, 0);
+    },
+  },
+  {
+    name: 'buildInvoice({ price: 200, discountPercent: 10, region: "US" }) should compute subtotal=180, tax=14.4, total=194.4',
+    fn: () => {
+      const invoice = buildInvoice({ price: 200, discountPercent: 10, region: 'US' });
+      assert.deepEqual(invoice, { subtotal: 180, tax: 14.4, total: 194.4 });
+    },
+  },
+];
+
+let failures = 0;
+for (const t of tests) {
+  try {
+    t.fn();
+    console.log(`PASS: ${t.name}`);
+  } catch (err) {
+    failures++;
+    console.error(`FAIL ${t.name}`);
+    console.error(err);
   }
-  // BUG: Missing closing parenthesis on expression
-  return price - (price * (discountPercent / 100));
 }
 
-// Simple test assertion
-const result = calculateDiscount(100, 20);
-if (result !== 80) {
-  throw new Error(`Expected 80, but got ${result}`);
+if (failures > 0) {
+  console.error(`\n${failures} test(s) failed across multiple files.`);
+  process.exit(1);
 }
 
 console.log('All tests passed!');
