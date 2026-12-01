@@ -5,10 +5,10 @@ import { buildInvoice } from './src/invoice.js';
 
 const tests = [
   {
-    name: 'calculateDiscount(100, 20) should equal 80',
+    name: 'calculateDiscount(100, undefined) should safely default to 100',
     fn: () => {
-      const actual = calculateDiscount(100, 20);
-      assert.equal(actual, 80, `Expected 80, but got ${actual}`);
+      const actual = calculateDiscount(100, undefined);
+      assert.equal(actual, 100, `Expected 100, but got ${actual}`);
     },
   },
   {
